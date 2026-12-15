@@ -651,6 +651,9 @@ onBeforeUnmount(() => {
 // Expose for external callers (e.g. this.$refs.lightbox.showImage(index))
 defineExpose({
   showImage,
+  nextImage,
+  previousImage,
+  closeLightBox,
   enableImageTransition,
   disableImageTransition,
   handleMouseActivity,
