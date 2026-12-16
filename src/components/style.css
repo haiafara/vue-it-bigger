@@ -264,51 +264,27 @@
   border-bottom-left-radius: 50%;
 }
 
-.vib-topbar {
-  display: none;
+/* The thumbnail strip shares the top row with the toolbar and the close
+   button, and is centered between them: --vib-thumbs-available leaves room for
+   them on both sides. It is hidden when fewer than 3 thumbnails fit (all of
+   them, when there are only 1 or 2 media items). With 54px per thumbnail, 24px
+   of padding and 360px for the controls, that is below 546px (492px and 438px
+   for 2 and 1 media items). */
+@media (max-width: 545px) {
+  .vib-thumbnail-wrapper {
+    display: none;
+  }
 }
 
-/* On narrow screens the thumbnail strip would be drawn under the toolbar and
-   the close button, so it moves down below the row of controls. The two rows
-   then share one darkened background that spans the whole width. */
-@media (max-width: 760px) {
-  .vib-topbar {
-    background: rgba(0, 0, 0, 0.2);
+@media (min-width: 492px) and (max-width: 545px) {
+  .vib-thumbnail-wrapper.vib-thumbnails-2 {
     display: block;
-    height: 65px;
-    left: 0;
-    position: fixed;
-    right: 0;
-    top: 0;
-  }
-
-  .vib-toolbar,
-  .vib-close {
-    background: transparent;
-  }
-
-  .vib-thumbnail-wrapper {
-    --vib-thumbs-available: calc(100vw - 32px);
-    border-radius: 0;
-    display: flex;
-    justify-content: center;
-    left: 0;
-    right: 0;
-    top: 65px;
   }
 }
 
-/* Smaller thumbnails on small phones */
-@media (max-width: 440px) {
-  .vib-thumbnail-wrapper {
-    --vib-thumb-size: 40px;
-    padding: 8px 12px;
-  }
-}
-
-@media (max-width: 340px) {
-  .vib-thumbnail-wrapper {
-    --vib-thumb-size: 36px;
+@media (min-width: 438px) and (max-width: 545px) {
+  .vib-thumbnail-wrapper.vib-thumbnails-1 {
+    display: block;
   }
 }
 

@@ -236,23 +236,26 @@ describe('LightBox - Rendering', () => {
     })
   })
 
-  describe('top bar background', () => {
-    test('renders a background for the row of controls that hides with the interface', async () => {
-      wrapper = mount(LightBox, {
-        props: {
-          media: mediaWithNineImages
-        }
-      })
+  describe('thumbnail strip classes', () => {
+    const classesFor = (media) => {
+      wrapper = mount(LightBox, { props: { media } })
+      return wrapper.find('.vib-thumbnail-wrapper').classes()
+    }
 
-      const bar = wrapper.find('.vib-topbar')
-      expect(bar.exists()).toBe(true)
-      expect(bar.classes()).toContain('vib-hideable')
-      expect(bar.classes()).not.toContain('vib-hidden')
+    test('marks a gallery with a single media item', () => {
+      expect(classesFor(mediaWithOneImageWithoutType)).toContain('vib-thumbnails-1')
+    })
 
-      await bar.trigger('mouseover')
-      await bar.trigger('mouseleave')
-      await bar.trigger('click')
-      expect(wrapper.find('.vib-container').isVisible()).toBe(true)
+    test('marks a gallery with two media items', () => {
+      const classes = classesFor(mediaWithTwoImages)
+      expect(classes).toContain('vib-thumbnails-2')
+      expect(classes).not.toContain('vib-thumbnails-1')
+    })
+
+    test('does not mark a gallery with 3 or more media items', () => {
+      const classes = classesFor(mediaWithNineImages)
+      expect(classes).not.toContain('vib-thumbnails-1')
+      expect(classes).not.toContain('vib-thumbnails-2')
     })
   })
 

@@ -110,19 +110,14 @@
           </transition>
         </template>
 
-        <!-- Background for the row of controls, only shown on narrow screens -->
-        <div
-          class="vib-topbar vib-hideable"
-          :class="{ 'vib-hidden': controlsHidden }"
-          @click.stop
-          @mouseover="interfaceHovered = true"
-          @mouseleave="interfaceHovered = false"
-        />
-
         <div
           v-if="showThumbs"
           class="vib-thumbnail-wrapper vib-hideable"
-          :class="{ 'vib-hidden': controlsHidden }"
+          :class="{
+            'vib-hidden': controlsHidden,
+            'vib-thumbnails-1': media.length === 1,
+            'vib-thumbnails-2': media.length === 2,
+          }"
           :style="thumbStyle"
           @click.stop
           @mouseover="interfaceHovered = true"
