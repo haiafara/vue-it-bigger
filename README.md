@@ -17,7 +17,7 @@ Click on the screenshot above for a **demo**.
 * Can show an HTML enabled caption under each image or video
 * Can play the slideshow automatically
 * All of the graphics can be customized via slots
-* Can be controlled programmatically (change media, zoom, toggle full screen)
+* Can do everything a user can do programmatically (change media, zoom, toggle full screen, close)
 * Zoom images with the magnifier buttons, the scroll wheel, the keyboard, or pinch to zoom on touch devices; drag to pan while zoomed
 * Full screen toggle (button or keyboard) for all media types
 * Allows embedding YouTube videos
@@ -165,6 +165,9 @@ Use the `enterFullscreen` and `exitFullscreen` slots to replace the icons, the `
 
 | name | arguments | description |
 |------|-----------|-------------|
+| nextImage | () | Move to next image |
+| previousImage | () | Move to previous image |
+| closeLightBox | () | Close lightbox |
 | showImage | (index) | Show the image at index |
 | zoomIn | () | Zoom in on the current image |
 | zoomOut | () | Zoom out of the current image |
