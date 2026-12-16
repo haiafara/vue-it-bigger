@@ -19,6 +19,9 @@
 /* elements styling */
 
 .vib-container {
+  /* Size of the buttons; smaller on small screens (see the end of the file) */
+  --vib-control-width: 60px;
+  --vib-control-height: 65px;
   align-items: center;
   background-color: rgba(0, 0, 0, 0.85);
   box-sizing: border-box;
@@ -98,9 +101,9 @@
 .vib-thumbnail-wrapper {
   --vib-thumb-size: 50px;
   --vib-thumb-slot: calc(var(--vib-thumb-size) + 4px);
-  /* Room for the strip: leave space for the toolbar and the close button,
-     which share the row with the strip on wide screens */
-  --vib-thumbs-available: calc(100vw - 384px);
+  /* Room for the strip: leave space for the toolbar (up to 3 buttons) and the
+     close button, on both sides since the strip is centered, and the padding */
+  --vib-thumbs-available: calc(100vw - 6 * var(--vib-control-width) - 24px);
   --vib-thumbs-wanted: calc(
     min(var(--vib-thumbs-count), var(--vib-thumbs-max)) * var(--vib-thumb-slot)
   );
@@ -206,8 +209,8 @@
   top: 0;
   right: 0;
   vertical-align: bottom;
-  height: 65px;
-  width: 60px;
+  height: var(--vib-control-height);
+  width: var(--vib-control-width);
   padding: 15px 12px 15px 20px;
   border-bottom-left-radius: 50%;
 }
@@ -225,10 +228,10 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  height: 65px;
+  height: var(--vib-control-height);
   outline: none;
   padding: 15px 12px;
-  width: 60px;
+  width: var(--vib-control-width);
 }
 
 .vib-toolbar-button:disabled {
@@ -245,9 +248,9 @@
   position: absolute;
   top: 50%;
   user-select: none;
-  height: 65px;
+  height: var(--vib-control-height);
   transform: translateY(-50%);
-  width: 60px;
+  width: var(--vib-control-width);
 }
 
 .vib-arrow-left {
@@ -264,25 +267,64 @@
   border-bottom-left-radius: 50%;
 }
 
+/* Small screens (phones, and anything narrower than 600px): smaller buttons,
+   thumbnails and text */
+@media (max-width: 600px), (max-height: 500px) {
+  .vib-container {
+    --vib-control-width: 48px;
+    --vib-control-height: 52px;
+  }
+
+  .vib-close {
+    padding: 12px 10px 12px 16px;
+  }
+
+  .vib-toolbar-button {
+    padding: 12px 10px;
+  }
+
+  .vib-arrow {
+    padding: 8px;
+  }
+
+  .vib-arrow-left {
+    padding-right: 16px;
+  }
+
+  .vib-arrow-right {
+    padding-left: 16px;
+  }
+
+  .vib-thumbnail-wrapper {
+    --vib-thumb-size: 42px;
+    padding: 8px 12px;
+  }
+
+  .vib-footer {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
+
 /* The thumbnail strip shares the top row with the toolbar and the close
-   button, and is centered between them: --vib-thumbs-available leaves room for
-   them on both sides. It is hidden when fewer than 3 thumbnails fit (all of
-   them, when there are only 1 or 2 media items). With 54px per thumbnail, 24px
-   of padding and 360px for the controls, that is below 546px (492px and 438px
-   for 2 and 1 media items). */
-@media (max-width: 545px) {
+   button, and is centered between them. It is hidden when fewer than 3
+   thumbnails fit (all of them, when there are only 1 or 2 media items). On
+   screens wider than 600px that always fits. With 46px per thumbnail, 24px of
+   padding and 288px for the controls (48px buttons), 3 thumbnails need 450px,
+   2 need 404px and 1 needs 358px. */
+@media (max-width: 449px) {
   .vib-thumbnail-wrapper {
     display: none;
   }
 }
 
-@media (min-width: 492px) and (max-width: 545px) {
+@media (min-width: 404px) and (max-width: 449px) {
   .vib-thumbnail-wrapper.vib-thumbnails-2 {
     display: block;
   }
 }
 
-@media (min-width: 438px) and (max-width: 545px) {
+@media (min-width: 358px) and (max-width: 449px) {
   .vib-thumbnail-wrapper.vib-thumbnails-1 {
     display: block;
   }
@@ -291,12 +333,6 @@
 @media (min-width: 500px) {
   .vib-thumbnail-arrow {
     width: 40px;
-  }
-}
-
-@media (min-width: 768px) {
-  .vib-arrow {
-      width: 60px;
   }
 }
 
