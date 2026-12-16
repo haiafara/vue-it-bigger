@@ -5,6 +5,40 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-16
+
+### Added
+- `allowLoop` prop (default `true`). Set it to `false` to stop looping through the media: the previous control is hidden on the first media and the next control on the last one, and the arrow keys, swiping and autoplay stop at the ends too (#88, #502)
+- `zIndex` prop (default 2000), also available as the `--vib-z-index` CSS variable, to raise the lightbox above elements of the host page that use a higher `z-index`, such as a fixed menu (#290, #503)
+- The thumbnail strip now scrolls smoothly, keeping the current thumbnail centered until it reaches the first or last one, instead of redrawing a different set of thumbnails. Only the thumbnails around the current one are rendered, so the browser doesn't fetch all of them when the lightbox opens (#495, #509)
+- `nextImage`, `previousImage` and `closeLightBox` are now exposed to parent components, so they can be called through a template ref as the README says (#501, #515, thanks tlq5l)
+
+### Changed
+- `nThumbs` is now the maximum number of thumbnails shown at once: the strip is cut down to whole thumbnails when the screen is too narrow, so a large `nThumbs` no longer runs off the screen (#495, #509)
+- The thumbnail strip always stays on the top row, between the toolbar and the close button, and is hidden when fewer than 3 thumbnails fit (all of them, for a gallery of 1 or 2 media items). On a phone held in portrait it is no longer shown (#510, #516)
+- Smaller buttons (48×52px instead of 60×65px), thumbnails (42px instead of 50px) and caption bar text (14px) on screens up to 600px wide or 500px tall. The size of the buttons is set by the `--vib-control-width` and `--vib-control-height` CSS variables (#516)
+
+### Fixed
+- Page scrolling stayed locked when the component was destroyed while the lightbox was open, for example by going back to another page with the browser's back button (#309, #504)
+
+### Security
+- Updated `cross-spawn` (transitive) to 7.1.2 to resolve Windows command injection advisories (GHSA-w3gc-668g-rf8f, GHSA-ghv9-86vm-4v8m) and an argument injection advisory (GHSA-m6qr-m48x-3xhh) (#514)
+
+### Dependencies
+- `@vitejs/plugin-vue` 6.0.10 → 6.1.1
+- `@vitest/coverage-v8` 5.1.0 → 5.1.2
+- `@vue/test-utils` 2.5.1 → 2.6.0
+- `eslint` 10.14.0 → 10.17.0
+- `eslint-plugin-vue` 10.12.1 → 10.13.0
+- `jsdom` 31.0.0 → 31.3.0
+- `vite` 8.3.8 → 8.4.3
+- `vitest` 5.1.0 → 5.1.2
+- `vue` 3.5.45 → 3.5.47
+- `vue-eslint-parser` 10.4.2 → 10.5.1
+
+### Documentation
+- The README documents the new props, the exposed methods and the new meaning of `nThumbs`, and the demo and the README example use a working YouTube video
+
 ## [1.3.0] - 2026-11-11
 
 ### Added
