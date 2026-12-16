@@ -71,8 +71,8 @@ The `media` prop has the following structure:
   },
   { // For a YouTube video
     type: 'youtube',
-    thumb: 'https://img.youtube.com/vi/WsptdUFthWI/hqdefault.jpg',
-    id: 'WsptdUFthWI',
+    thumb: 'https://img.youtube.com/vi/DELZ1EbqZfw/hqdefault.jpg',
+    id: 'DELZ1EbqZfw',
     caption: 'HTML <b>enabled</b> caption to display' // Optional
   },
   { // For a video that can be played in the <video> tag
